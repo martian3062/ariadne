@@ -1,0 +1,47 @@
+# Ariadne — Flipkart Grid 2026 additional dependencies
+# Install into the existing backend venv:
+#   cd backend && uv pip install -r ../requirements-flipkart.txt
+
+# ── Vision / detection ─────────────────────────────────────────────────────
+supervision>=0.25.0          # MIT — glue: zones, speed, annotation, ByteTrack
+rfdetr>=1.1.0                # Apache 2.0 — ICLR 2026, 60+ AP COCO, DINOv2 backbone
+ultralytics>=8.3.0           # AGPL-3.0 — YOLO ensemble fallback (hackathon use OK)
+opencv-python-headless>=4.10.0
+
+# ── ANPR ──────────────────────────────────────────────────────────────────
+fast-plate-ocr>=1.1.0        # MIT — Indian plates, ONNX, ~5 ms/crop
+paddleocr>=2.9.0             # Apache 2.0 — multilingual fallback
+paddlepaddle>=2.6.0          # Apache 2.0
+
+# ── Re-ID + embeddings ────────────────────────────────────────────────────
+openai-clip>=1.0.1           # MIT — zero-shot ReID embeddings
+# torchreid alternative: pip install torchreid (MIT)
+
+# ── Speed estimation ──────────────────────────────────────────────────────
+# supervision ViewTransformer is already included in supervision>=0.25.0
+
+# ── Federated learning ────────────────────────────────────────────────────
+flwr[simulation]>=1.11.0     # Apache 2.0 — Flower federated learning
+
+# ── Signal control / RL ───────────────────────────────────────────────────
+sumo-rl>=1.4.3               # MIT — SUMO + Gymnasium + PettingZoo
+stable-baselines3>=2.3.0     # MIT — PPO / DQN
+cityflow>=1.0.0              # Apache 2.0 — fast training env (10× SUMO)
+# libsignal alternative: pip install libsignal (MIT, CTDE QMIX/MAPPO)
+
+# ── VLM serving ───────────────────────────────────────────────────────────
+vllm>=0.8.0                  # Apache 2.0 — vision model serving on GPU
+qwen-vl-utils>=0.0.8         # Apache 2.0 — Qwen3-VL preprocessing utils
+transformers>=4.51.0         # Apache 2.0 — HF transformers (local fallback)
+accelerate>=0.34.0           # Apache 2.0 — device_map="auto"
+torch>=2.4.0                 # BSD — PyTorch (needed by CLIP + transformers)
+
+# ── Active learning ───────────────────────────────────────────────────────
+# modAL alternative: pip install modAL2 (MIT)
+# Core logic is implemented directly (~20 lines) in pratikriya/active_learning.py
+
+# ── Object storage (evidence frames) ─────────────────────────────────────
+boto3>=1.35.0                # Apache 2.0 — MinIO / S3 compatible
+
+# ── Already in main pyproject.toml — listed here for reference ────────────
+# httpx, pydantic, fastapi, structlog, python-dotenv
