@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+:root {
+  --emergency: #ef4444;
+  --legal: #3b82f6;
+  --handoff: #f59e0b;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+.mode-emergency { border-color: var(--emergency); }
+.mode-legal { border-color: var(--legal); }
+.mode-handoff { border-color: var(--handoff); }
