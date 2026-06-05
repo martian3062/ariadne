@@ -13,6 +13,12 @@ export default function Home() {
           <p className="text-xs text-gray-400 mt-1">
             Emergency response · Traffic law · 22+ Indian languages
           </p>
+          <a
+            href="/dashboard"
+            className="inline-block mt-2 text-[11px] text-emerald-500 hover:text-emerald-400 border border-emerald-900 hover:border-emerald-700 rounded px-2.5 py-1 transition-colors"
+          >
+            ARIADNE Traffic Dashboard →
+          </a>
         </header>
         <ChatInterface />
       </div>
