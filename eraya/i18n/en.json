@@ -1,0 +1,20 @@
+{
+  "emergency_prompt": "What is your emergency? You can speak or type.",
+  "stay_calm": "Stay calm. Help is on the way.",
+  "ambulance_dispatched": "An ambulance has been called. Estimated arrival: {eta} minutes.",
+  "police_notified": "Police have been notified.",
+  "fir_drafted": "An FIR has been drafted in your language and English.",
+  "recovery_code": "Your case recovery code is:",
+  "family_alert": "ERAYA Alert: Your family member has reported an emergency. Recovery code:",
+  "lok_adalat_found": "A Legal Aid lawyer has been assigned through the District Lok Adalat.",
+  "gbv_helpline": "You are not alone. Calling Women Helpline 181.",
+  "case_logged": "Your case has been securely logged. It cannot be altered or deleted.",
+  "no_gps_found": "Location estimated from cell tower. Please confirm your approximate area.",
+  "language_equity": "This service is available in 22 Indian languages. Press 1 for Punjabi.",
+  "ussd_welcome": "Welcome to ERAYA Emergency. Dial 1-Medical 2-Legal 3-Road 4-Violence 5-Fraud",
+  "sms_ack": "ERAYA received your message. Case ID: {id}. Recovery code: {code}.",
+  "offline_mode": "Offline mode active. Your report has been saved and will sync when connected.",
+  "fir_section_hit_run": "Section 304A IPC (causing death by negligence) + Section 279 IPC (rash driving).",
+  "rights_reminder": "You have the right to file an FIR. Police cannot refuse a cognizable offence.",
+  "digilocker_prompt": "Share your Aadhaar via DigiLocker to speed up the FIR process (optional)."
+}

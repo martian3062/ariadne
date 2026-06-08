@@ -1,0 +1,32 @@
+# ERAYA — NextGenHacks 2026 additional dependencies
+# Install into the existing backend venv:
+#   cd backend && uv pip install -r ../requirements-eraya.txt
+#
+# ALL deps have free tiers. Demo runs with zero API keys (mock mode).
+
+# ── Core (already in pyproject.toml — listed for reference) ──────────────────
+# fastapi, uvicorn, httpx, pydantic>=2, structlog, python-dotenv
+
+# ── PII encryption (libsodium sealed box) ────────────────────────────────────
+pynacl>=1.5.0             # ISC — X25519 + XSalsa20-Poly1305 sealed boxes
+
+# ── Communications ────────────────────────────────────────────────────────────
+twilio>=9.3.0             # Twilio ToS — SMS + Voice + WhatsApp; free trial $15 credit
+
+# ── Government APIs (no extra pip packages — pure httpx) ─────────────────────
+# Bhashini:   httpx POST to dhruva-api.bhashini.gov.in — key from bhashini.gov.in
+# DigiLocker: httpx OAuth2 to api.digitallocker.gov.in
+# e-Daakhil:  stub only — requires institutional registration
+
+# ── IPFS ─────────────────────────────────────────────────────────────────────
+# web3.storage: httpx POST — free 5GB tier, token from web3.storage
+
+# ── LLM (at least one required for non-mock mode) ────────────────────────────
+groq>=0.12.0              # Apache 2.0 — Llama-3.3-70B free tier (already in pyproject)
+google-generativeai>=0.8.0  # Apache 2.0 — Gemini 1.5 Flash free tier
+
+# ── Language detection ────────────────────────────────────────────────────────
+# lingua-language-detector already in pyproject.toml
+
+# ── Runs fine without any of the below if mock mode is on ─────────────────────
+# geopy already in pyproject.toml (geocoding fallback)

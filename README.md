@@ -524,3 +524,244 @@ nyaya-rakshak/                          ← repo root
 - [Qwen Team / Alibaba](https://github.com/QwenLM/Qwen-VL) — Qwen3-VL
 - [vLLM](https://vllm.ai) — High-throughput VLM serving
 - [CityFlow](https://cityflow-project.github.io) — Fast traffic simulation
+
+---
+
+# ERAYA — इरया
+
+**Immune-Mirrored Citizen Safety Swarm**
+
+> SENTINEL sees · RESPONDER acts · MEDIATOR coordinates · CHRONICLER remembers
+
+NextGenHacks 2026 — Social Good track · 11-day solo build · EVOLET
+
+## The Problem
+
+| Statistic | Source |
+|-----------|--------|
+| 1,68,491 road fatalities in India (2022) | MoRTH |
+| 73% of rural Indians use feature phones, not smartphones | TRAI 2024 |
+| Average legal-aid access gap: 47 days in rural districts | NALSA |
+| 22 scheduled languages — most emergency services English-only | Govt of India |
+
+A hit-and-run victim in rural Punjab cannot file a digital FIR, cannot speak to an English IVR, and may have no GPS. ERAYA solves all three.
+
+## Architecture — Mermaid Diagram
+
+```mermaid
+graph TD
+    A["📱 User Signal<br/>(any device)"] --> B{Delivery Layer}
+    B -->|"USSD *123#<br/>(feature phone)"| C[USSD Handler]
+    B -->|SMS shortcode| D[SMS Handler]
+    B -->|WhatsApp Cloud API| E[WA Handler]
+    B -->|"Voice IVR<br/>(Bhashini ASR)"| F[Voice Handler]
+    B -->|PWA| G[PWA Handler]
+
+    C & D & E & F & G --> H["POST /v1/incident<br/>FastAPI + Redis queue"]
+
+    H --> I["🛡️ SENTINEL<br/>(innate-immune)<br/>Triage &lt;2s<br/>Keyword guard + LLM"]
+    I --> J["⚔️ RESPONDER<br/>(adaptive-immune)<br/>Dispatch + APIs<br/>FIR draft + maps"]
+    J --> K["🤝 MEDIATOR<br/>(regulatory-T)<br/>Coordinate parties<br/>Rate-limit + dedup"]
+    K --> L["📖 CHRONICLER<br/>(memory-B)<br/>Encrypt PII<br/>IPFS log"]
+
+    I -.->|"Groq Llama-3.3-70B<br/>Gemini 1.5 Flash fallback"| M[LLM]
+    J --> N["India 112 API<br/>(ambulance/police)"]
+    J --> O["Bhashini ASR/TTS<br/>(22 languages, free)"]
+    J --> P["Google Maps / OSM<br/>(nearest hospital)"]
+    J --> Q["Twilio SMS + Voice<br/>(family alert)"]
+    J --> R["e-Daakhil stub<br/>(legal filing)"]
+    K --> S["DigiLocker OAuth<br/>(doc verification)"]
+    K --> T["UPI deep-link<br/>(no API key)"]
+    K --> U["OpenCellID<br/>(no-GPS location)"]
+    L --> V["IPFS web3.storage<br/>(immutable log)"]
+    L --> W["PostgreSQL<br/>(incident records)"]
+
+    L --> X["📋 IncidentResponse<br/>recovery_code + IPFS_CID<br/>Punjabi response text"]
+```
+
+## 4 Agent Archetypes
+
+| Agent | Immune Analog | Role | SLA |
+|-------|--------------|------|-----|
+| **SENTINEL** | Innate immune | Triage: keyword regex + Groq LLM. Classifies category + severity 1-5. | < 2s |
+| **RESPONDER** | Adaptive immune | Dispatches 112, locates hospital, drafts FIR, synthesizes Bhashini voice callback | ~3s |
+| **MEDIATOR** | Regulatory-T cell | Coordinates user + police + hospital + legal-aid. Deduplicates. Family SMS. | ~2s |
+| **CHRONICLER** | Memory-B cell | Encrypts PII (libsodium sealed box), uploads immutable log to IPFS, issues recovery code | ~2s |
+
+## Design Principles
+
+| Principle | Implementation |
+|-----------|---------------|
+| **Offline-first** | USSD works on 2G, zero internet from user |
+| **Language equity** | 22 Indian languages via Bhashini + Sarvam; i18n JSON for all strings |
+| **Accessibility-first** | Feature phone (*123#), no app install, no smartphone |
+| **Privacy-by-default** | Phone number hashed (SHA-256); PII encrypted before IPFS |
+| **No GPS required** | OpenCellID cell-tower triangulation for rural users |
+| **Immutable evidence** | IPFS CID cannot be altered post-logging |
+| **Free-tier only** | Every integration uses free quota; full mock mode for demo |
+
+## ERAYA Tech Stack
+
+| Layer | Choice | License |
+|-------|--------|---------|
+| API | FastAPI + Python 3.12 | MIT |
+| Agent orchestration | Custom async pipeline (4 archetypes) | — |
+| LLM primary | Groq Llama-3.3-70B (free tier) | Meta Community |
+| LLM fallback | Gemini 1.5 Flash (free tier) | Google ToS |
+| Indian language ASR/TTS/NMT | Bhashini (Govt of India, free) | Govt API |
+| Voice (reuse) | Sarvam AI | Commercial free tier |
+| Communications | Twilio SMS + Voice | Twilio free trial |
+| Mapping | Google Maps Places (free quota) → OSM Nominatim fallback | Apache 2.0 |
+| No-GPS location | OpenCellID (CC BY-SA 4.0) | Free |
+| Immutable storage | IPFS via web3.storage (free tier) | Free |
+| PII encryption | libsodium sealed box via pynacl | ISC |
+| Legal filing | e-Daakhil stub | Govt API |
+| Document auth | DigiLocker OAuth | Govt API |
+| Payments | UPI deep-link (no API key) | NPCI spec |
+
+## ERAYA Quick Start
+
+### Install
+
+```bash
+cd backend
+uv pip install -e ".[eraya]"
+# or: uv pip install -r ../requirements-eraya.txt
+```
+
+### Run the demo (zero API keys)
+
+```bash
+# Full Punjab hit-and-run scenario with colour output
+python scripts/demo_eraya.py
+
+# Punjabi language, USSD channel
+python scripts/demo_eraya.py --lang pa --channel ussd
+
+# Hindi, SMS channel
+python scripts/demo_eraya.py --lang hi --channel sms
+```
+
+### Start the API
+
+```bash
+cd backend
+.venv/Scripts/uvicorn eraya.app:app --host 127.0.0.1 --port 8003 --reload
+```
+
+### Test via curl
+
+```bash
+curl -X POST http://127.0.0.1:8003/v1/incident \
+  -H "Content-Type: application/json" \
+  -d '{
+    "channel": "ussd",
+    "raw_input": "ਸੜਕ ਹਾਦਸਾ ਹੋਇਆ ਹੈ, ਮਾਰ ਕੇ ਭੱਜ ਗਿਆ",
+    "language_code": "pa",
+    "cell_tower_id": "404:20:4321:12345"
+  }'
+```
+
+## Demo Scenario — 90 Seconds
+
+**Setup:** Rural Punjab. A motorcyclist has been hit and run. The victim's friend dials `*123#` on a basic keypad phone. No smartphone. No GPS. Speaks only Punjabi.
+
+```
+USSD → *123# → ERAYA Welcome Menu (Punjabi)
+User presses 1 (Medical/Road)
+User speaks: "ਸੜਕ ਹਾਦਸਾ ਹੋਇਆ ਹੈ, ਮਾਰ ਕੇ ਭੱਜ ਗਿਆ"
+```
+
+**SENTINEL** *(0–400ms)*
+→ Keyword match: `ਸੜਕ ਹਾਦਸਾ` (road accident) + `ਮਾਰ ਕੇ ਭੱਜ ਗਿਆ` (hit-and-run)
+→ Categories: `medical, road_safety` · Severity: `4/5` · Language: `pa`
+
+**RESPONDER** *(400ms–3.5s)*
+→ Cell tower `404:20:4321:12345` → OpenCellID → `30.9010°N, 75.8573°E` (Ludhiana)
+→ 112 dispatch: ambulance ETA 8 minutes
+→ Nearest hospital: Civil Hospital Ludhiana (4.2 km)
+→ Nearest police: Div 7 Police Station (2.1 km)
+→ FIR draft: Section 304A IPC + Section 279 IPC (Punjabi + English)
+→ Bhashini TTS: synthesizes Punjabi voice callback
+
+**MEDIATOR** *(3.5s–5.5s)*
+→ Lok Adalat found: District Legal Services Authority, Ludhiana
+→ Family SMS: "ਐਮਰਜੈਂਸੀ — ਕੋਡ: ABC12345"
+→ Dedup gate: ensures 112 called only once
+
+**CHRONICLER** *(5.5s–7s)*
+→ PII encrypted: libsodium sealed box → hex
+→ IPFS upload: `bafybei...` CID (immutable, tamper-proof)
+→ Recovery code: `ABC12345`
+
+**RESPONSE TO USER** *(via USSD, in Punjabi)*
+```
+ਸ਼ਾਂਤ ਰਹੋ। ਮਦਦ ਆ ਰਹੀ ਹੈ।
+ਐਂਬੂਲੈਂਸ 8 ਮਿੰਟ → Civil Hospital Ludhiana
+FIR ਤਿਆਰ। ਕੇਸ ਕੋਡ: ABC12345
+```
+
+## ERAYA API Reference
+
+```
+GET  /health               → {"status":"ok","service":"eraya","mock_mode":true}
+
+POST /v1/incident          → IncidentResponse
+     Body: IncidentRequest
+       channel:         ussd|sms|whatsapp|voice|pwa
+       raw_input:       str (text or transcribed speech)
+       language_code:   BCP-47 (pa, hi, ta, bn, en, ...)
+       session_phone:   str|null (hashed server-side)
+       cell_tower_id:   "MCC:MNC:LAC:CID" (for no-GPS)
+       location:        {lat, lon} (if available)
+       audio_b64:       base64 audio (voice channel)
+
+GET  /v1/incident/{recovery_code}  → case status (feature-phone lookup)
+```
+
+## ERAYA Folder Structure
+
+```
+eraya/
+  __init__.py
+  app.py                    ← FastAPI on port 8003
+  config.py                 ← env var settings
+  orchestrator.py           ← 4-agent pipeline router
+  agents/
+    base.py                 ← BaseAgent ABC
+    sentinel.py             ← triage: keyword guard + LLM
+    responder.py            ← dispatch + APIs + FIR draft
+    mediator.py             ← coordinate + dedup + family SMS
+    chronicler.py           ← encrypt PII + IPFS + recovery code
+  adapters/
+    base.py                 ← BaseAdapter + mock mode
+    twilio_adapter.py       ← SMS + voice + WhatsApp
+    bhashini_adapter.py     ← ASR / TTS / NMT (22 languages)
+    maps_adapter.py         ← nearest hospital/police/Lok Adalat
+    ipfs_adapter.py         ← immutable log + libsodium encryption
+    gemini_adapter.py       ← Groq primary + Gemini fallback LLM
+    india112_adapter.py     ← emergency dispatch (mock schema)
+    opencellid_adapter.py   ← cell-tower → lat/lon
+    digilocker_adapter.py   ← document verification OAuth
+    edaakhil_adapter.py     ← consumer forum legal filing
+    upi_adapter.py          ← UPI payment deep-link (no key)
+  i18n/
+    en.json  hi.json  pa.json  ta.json  bn.json
+    (+ 17 stub files for remaining scheduled languages)
+  schemas/
+    incident.py             ← Incident, AgentMessage, ExternalAction, AuditLog
+scripts/
+  demo_eraya.py             ← colour terminal demo, zero API keys
+```
+
+## ERAYA Attributions
+
+- [Bhashini / MeiTY](https://bhashini.gov.in) — Indian language ASR/TTS/NMT (Govt of India)
+- [NPCI](https://www.npci.org.in) — UPI deep-link specification
+- [India 112](https://112.gov.in) — National Emergency Response System
+- [OpenCellID](https://opencellid.org) — Cell tower location data (CC BY-SA 4.0)
+- [web3.storage](https://web3.storage) — IPFS storage free tier
+- [libsodium / pynacl](https://github.com/pyca/pynacl) — Sealed-box PII encryption
+- [DigiLocker](https://digilocker.gov.in) — Government document vault (Govt of India)
+- [e-Daakhil](https://edaakhil.nic.in) — Consumer forum digital filing
+- [NALSA](https://nalsa.gov.in) — National Legal Services Authority
