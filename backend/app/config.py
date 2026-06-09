@@ -28,7 +28,7 @@ class Settings(BaseSettings):
 
     # Vector / DB
     pinecone_api_key: str = ""
-    pinecone_index_name: str = "nyaya-rakshak"
+    pinecone_index_name: str = "ariadne"
     pinecone_environment: str = "us-east-1"
     cyborg_api_key: str = ""
 
@@ -36,7 +36,7 @@ class Settings(BaseSettings):
     firecrawl_api_key: str = ""
 
     # Channels
-    whatsapp_verify_token: str = "nyaya_rakshak_verify_2026"
+    whatsapp_verify_token: str = "ariadne_verify_2026"
     whatsapp_access_token: str = ""
     whatsapp_phone_number_id: str = ""
     twilio_account_sid: str = ""
@@ -44,7 +44,7 @@ class Settings(BaseSettings):
     twilio_phone_number: str = ""
 
     # PostgreSQL
-    database_url: str = "postgresql+asyncpg://nyaya:rakshak2026@localhost:5432/nyayarakshak"
+    database_url: str = "postgresql+asyncpg://ariadne:ariadne2026@localhost:5432/ariadne"
 
     # Redis
     redis_url: str = "redis://localhost:6379/0"
@@ -52,12 +52,29 @@ class Settings(BaseSettings):
     # Neo4j
     neo4j_uri: str = "bolt://localhost:7687"
     neo4j_user: str = "neo4j"
-    neo4j_password: str = "rakshak2026"
+    neo4j_password: str = "ariadne2026"
 
     # Cache
     hf_home: str = "E:/cache/huggingface"
     model_cache_dir: str = "E:/cache/models"
     osrm_data_dir: str = "E:/cache/osrm"
+
+    # Bhashini / Language
+    bhashini_user_id: str = ""
+
+    # Eraya Agent Swarm Settings
+    eraya_mock_mode: bool = True
+    eraya_port: int = 8003
+    eraya_secret_key: str = "eraya_dev_secret_change_me"
+    gemini_api_key: str = ""
+    google_maps_api_key: str = ""
+    opencellid_api_key: str = ""
+    web3_storage_token: str = ""
+    ipfs_gateway: str = "https://api.web3.storage"
+    digilocker_client_id: str = ""
+    digilocker_client_secret: str = ""
+    edaakhil_api_key: str = ""
+    eraya_public_key_b64: str = ""
 
     @property
     def cors_origin_list(self) -> list[str]:

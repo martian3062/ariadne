@@ -12,7 +12,7 @@ settings = get_settings()
 groq_client = AsyncGroq(api_key=settings.groq_api_key)
 
 NYAYA_SYSTEM = """\
-You are NYAYA, the legal advisory mode of NYAYA-RAKSHAK.
+You are NYAYA, the legal advisory mode of ARIADNE.
 You help road users understand traffic law, fines, and post-incident procedures.
 
 STRICT CITATION RULE:

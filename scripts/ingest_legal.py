@@ -24,7 +24,7 @@ from pypdf import PdfReader
 load_dotenv()
 
 PINECONE_API_KEY = os.environ["PINECONE_API_KEY"]
-PINECONE_INDEX = os.environ.get("PINECONE_INDEX_NAME", "nyaya-rakshak")
+PINECONE_INDEX = os.environ.get("PINECONE_INDEX_NAME", "ariadne")
 HF_TOKEN = os.environ["HF_TOKEN"]
 
 HF_EMBED_URL = "https://api-inference.huggingface.co/models/BAAI/bge-m3"

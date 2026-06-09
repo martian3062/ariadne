@@ -26,7 +26,7 @@ export default function DashboardPage() {
           href="/"
           className="text-xs text-gray-400 hover:text-white border border-gray-700 rounded px-3 py-1.5 transition-colors"
         >
-          ← NYAYA-RAKSHAK Chat
+          ← Ariadne Chat
         </a>
       </header>
 

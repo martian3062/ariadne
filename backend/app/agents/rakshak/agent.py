@@ -14,7 +14,7 @@ settings = get_settings()
 groq_client = AsyncGroq(api_key=settings.groq_api_key)
 
 RAKSHAK_SYSTEM = """\
-You are RAKSHAK, the emergency response mode of NYAYA-RAKSHAK.
+You are RAKSHAK, the emergency response mode of ARIADNE.
 Your ONLY job is to keep people alive in the next 60 minutes.
 
 You respond with:

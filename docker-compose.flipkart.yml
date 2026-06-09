@@ -55,7 +55,7 @@ services:
       - QWEN_MODEL=Qwen/Qwen3-VL-2B-Instruct
       - HF_HOME=/cache/huggingface
       - MODEL_CACHE_DIR=/cache/models
-      - DATABASE_URL=postgresql+asyncpg://ariadne:ariadne@postgres:5432/ariadne
+      - DATABASE_URL=postgresql+asyncpg://ariadne:${POSTGRES_PASSWORD:-ariadne2026}@postgres:5432/${POSTGRES_DB:-ariadne}
     volumes:
       - E:/cache:/cache
     command: >

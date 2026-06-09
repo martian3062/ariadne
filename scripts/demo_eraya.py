@@ -22,8 +22,10 @@ import sys
 import time
 from pathlib import Path
 
-# Ensure repo root is on sys.path
-sys.path.insert(0, str(Path(__file__).parent.parent))
+# Ensure repo root and backend are on sys.path
+repo_root = Path(__file__).parent.parent
+sys.path.insert(0, str(repo_root))
+sys.path.insert(0, str(repo_root / "backend"))
 
 # Force mock mode for the demo
 os.environ["ERAYA_MOCK_MODE"] = "true"

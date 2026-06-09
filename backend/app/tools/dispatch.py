@@ -37,7 +37,7 @@ async def mock_dispatch_108(location: dict, hospital: dict | None) -> dict:
                         "From": settings.twilio_phone_number,
                         "To": "+911234567890",  # placeholder — pulled from user profile in prod
                         "Body": (
-                            f"NYAYA-RAKSHAK ALERT: Emergency at {location.get('display_name')}. "
+                            f"ARIADNE ALERT: Emergency at {location.get('display_name')}. "
                             f"Ambulance dispatched to {hospital_name}. ETA: {eta} min. "
                             "Call 108 for updates."
                         ),

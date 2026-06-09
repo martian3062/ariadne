@@ -5,7 +5,7 @@ import "./globals.css";
 const geist = Geist({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "NYAYA-RAKSHAK — Road Safety AI",
+  title: "ARIADNE — Road Safety AI",
   description: "Emergency response + legal advisory in your language",
 };
 

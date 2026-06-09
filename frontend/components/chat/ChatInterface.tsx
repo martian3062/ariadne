@@ -37,7 +37,7 @@ export default function ChatInterface() {
     {
       role: "assistant",
       content:
-        "Namaste. I am NYAYA-RAKSHAK.\n\nType in any language — I handle road emergencies, traffic law, fines, FIR guidance, and insurance procedures.\n\nIn an accident? Tell me the location and what happened. I'll respond in your language.",
+        "Namaste. I am ARIADNE (Legal & Emergency Assistant).\n\nType in any language — I handle road emergencies, traffic law, fines, FIR guidance, and insurance procedures.\n\nIn an accident? Tell me the location and what happened. I'll respond in your language.",
       mode: "unknown",
     },
   ]);

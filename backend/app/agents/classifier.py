@@ -21,7 +21,7 @@ EMERGENCY_KEYWORDS = re.compile(
 )
 
 SYSTEM_PROMPT = """\
-You are the intent classifier for NYAYA-RAKSHAK, a road safety AI.
+You are the intent classifier for ARIADNE, a road safety & emergency AI.
 Classify the user message into one of three modes:
 - emergency: active accident, injury, threat to life, hit-and-run
 - legal: traffic rules, fines, challans, FIR procedure, insurance, licence
